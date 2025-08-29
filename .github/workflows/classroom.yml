@@ -27,123 +27,108 @@ jobs:
 
       # -------------------
       # Module 1
-      - name: Run test_m1_1.py
-        id: test-m1-1
+      - name: M1_1
+        id: M1_1
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m1_1.py
-          timeout: 20
+          test-command: pytest tests/test_m1_1.py
           max-score: 5
 
-      - name: Run test_m1_2.py
-        id: test-m1-2
+      - name: M1_2
+        id: M1_2
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m1_2.py
-          timeout: 20
+          test-command: pytest tests/test_m1_2.py
           max-score: 5
 
       # -------------------
       # Module 2
-      - name: Run test_m2_1.py
-        id: test-m2-1
+      - name: M2_1
+        id: M2_1
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m2_1.py
-          timeout: 20
+          test-command: pytest tests/test_m2_1.py
           max-score: 5
 
-      - name: Run test_m2_2.py
-        id: test-m2-2
+      - name: M2_2
+        id: M2_2
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m2_2.py
-          timeout: 20
+          test-command: pytest tests/test_m2_2.py
           max-score: 5
 
       # -------------------
       # Module 3
-      - name: Run test_m3_1.py
-        id: test-m3-1
+      - name: M3_1
+        id: M3_1
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m3_1.py
-          timeout: 20
+          test-command: pytest tests/test_m3_1.py
           max-score: 15
 
-      - name: Run test_m3_2.py
-        id: test-m3-2
+      - name: M3_2
+        id: M3_2
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m3_2.py
-          timeout: 20
+          test-command: pytest tests/test_m3_2.py
           max-score: 15
 
-      - name: Run test_m3_3.py
-        id: test-m3-3
+      - name: M3_3
+        id: M3_3
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m3_3.py
-          timeout: 20
+          test-command: pytest tests/test_m3_3.py
           max-score: 15
 
       # -------------------
       # Module 4
-      - name: Run test_m4.py
-        id: test-m4
+      - name: M4
+        id: M4
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m4.py
-          timeout: 20
+          test-command: pytest tests/test_m4.py
           max-score: 10
 
       # -------------------
       # Module 5
-      - name: Run test_m5_1.py
-        id: test-m5-1
+      - name: M5_1
+        id: M5_1
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m5_1.py
-          timeout: 20
+          test-command: pytest tests/test_m5_1.py
           max-score: 10
-      - name: Run test_m5_2.py
-        id: test-m5-2
+      - name: M5_2
+        id: M5_2
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m5_2.py
-          timeout: 20
+          test-command: pytest tests/test_m5_2.py
           max-score: 10
-      - name: Run test_m5_3.py
-        id: test-m5-3
+      - name: M5_3
+        id: M5_3
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m5_3.py
-          timeout: 20
+          test-command: pytest tests/test_m5_3.py
           max-score: 10
-
 
       # -------------------
       # Module 6
-      - name: Run test_m6_1.py
-        id: test-m6-1
+      - name: M6_1
+        id: M6_1
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m6_1.py
-          timeout: 20
+          test-command: pytest tests/test_m6_1.py
           max-score: 10
-      - name: Run test_m6_2.py
-        id: test-m6-2
+      - name: M6_2
+        id: M6_2
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m6_2.py
-          timeout: 20
+          test-command: pytest tests/test_m6_2.py
           max-score: 10
-      - name: Run test_m6_3.py
-        id: test-m6-3
+      - name: M6_3
+        id: M6_3
         uses: classroom-resources/autograding-python-grader@v1
         with:
-          test-command: pytest -q tests/test_m6_3.py
-          timeout: 20
+          test-command: pytest tests/test_m6_3.py
           max-score: 10
 
       # -------------------
@@ -152,5 +137,19 @@ jobs:
         if: always()
         uses: classroom-resources/autograding-grading-reporter@v1
         with:
-          runners: 'test-m1-1,test-m1-2,test-m2-1,test-m2-2,test-m3-1,test-m3-2,test-m3-3,test-m4,test-m5-1,test-m5-2,test-m5-3,test-m6-1,test-m6-2,test-m6-3'
           token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          M1_1_RESULTS: ${{ steps.M1_1.outputs.result }}
+          M1_2_RESULTS: ${{ steps.M1_2.outputs.result }}
+          M2_1_RESULTS: ${{ steps.M2_1.outputs.result }}
+          M2_2_RESULTS: ${{ steps.M2_2.outputs.result }}
+          M3_1_RESULTS: ${{ steps.M3_1.outputs.result }}
+          M3_2_RESULTS: ${{ steps.M3_2.outputs.result }}
+          M3_3_RESULTS: ${{ steps.M3_3.outputs.result }}
+          M4_RESULTS: ${{ steps.M4.outputs.result }}
+          M5_1_RESULTS: ${{ steps.M5_1.outputs.result }}
+          M5_2_RESULTS: ${{ steps.M5_2.outputs.result }}
+          M5_3_RESULTS: ${{ steps.M5_3.outputs.result }}
+          M6_1_RESULTS: ${{ steps.M6_1.outputs.result }}
+          M6_2_RESULTS: ${{ steps.M6_2.outputs.result }}
+          M6_3_RESULTS: ${{ steps.M6_3.outputs.result }}
